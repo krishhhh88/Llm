@@ -70,3 +70,17 @@ User asked to run **"Gemma 4 26B A4B Cybersecurity Uncensored"** and give an API
 - **API key / local endpoint check:** Ollama runs locally with **no real API key required**. Verified live on `http://127.0.0.1:11434/v1/chat/completions` with `Authorization: Bearer ollama` and `gemma3:1b` → returned `{"id":"chatcmpl-WVQ4OAYXMT7EMLDOBLXEMECDMW","model":"gemma3:1b","content":"OK\n"}`.
 - **Policy / hard rules:** Free resources only, no paid APIs, no public tunnel, `127.0.0.1:11434` only. Cannot issue an external hosted API key.
 
+## 6. Model Link Check (2026-12-28 18:30 UTC)
+
+User asked which model is running now and how to use `https://huggingface.co/spellbreak/gemma-4-26B-A4B-it-uncensored-GGUF`.
+
+- **Currently running/installed in VM:** `gemma3:1b` (`806 MB`, ID `97558784bdc9`) is installed; `ollama ps` is empty (idle/unloaded until next request). Nothing is running in Google Colab (no access from this VM).
+- **HF repo metadata (verified via HF API):**
+  - `gated: false`, `private: false`, `license: apache-2.0` → **no Hugging Face token and no API key required** to download or run locally.
+  - Verified GGUF sizes:
+    - `gemma-4-26B-A4B-it-uncensored-IQ4_XS.gguf`: `13.9 GiB` (`14.97 GB`) — smallest full model; still too tight with KV cache/overhead for this 15 GiB RAM CPU-only VM and borderline on free Colab T4 (`15 GB VRAM`, requires partial CPU offload).
+    - `gemma-4-26B-A4B-it-uncensored-Q4_K_M.gguf`: `16.5 GiB` (`17.72 GB`) — exceeds 15 GB VRAM on T4 and 15 GiB RAM in this VM.
+    - `mmproj-BF16.gguf` (optional vision projector): `1.1 GiB`.
+- **Not downloaded or run in this VM** (hardware limit; existing notebook remains configured for `gemma4:e4b` on T4 GPU / `gemma3:1b` on CPU).
+
+
