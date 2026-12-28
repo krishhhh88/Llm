@@ -83,4 +83,11 @@ User asked which model is running now and how to use `https://huggingface.co/spe
     - `mmproj-BF16.gguf` (optional vision projector): `1.1 GiB`.
 - **Not downloaded or run in this VM** (hardware limit; existing notebook remains configured for `gemma4:e4b` on T4 GPU / `gemma3:1b` on CPU).
 
+## 7. Model Removal & Request Update (2026-12-28 18:38 UTC)
+
+- Deleted `gemma3:1b` from this VM (`ollama rm gemma3:1b`) at user request. Verified `ollama list` and `ollama ps` are now empty (`ollama serve` remains installed).
+- Declined to search for, download, or deploy abliterated/uncensored or offensive cybersecurity models. Offered standard general-purpose (`gemma4:e4b`) or defensive cybersecurity options (e.g., `Foundation-Sec-8B`) instead.
+- `colab_ollama_llm.ipynb` remains unchanged and ready for the user to run on a free Colab T4 GPU (`gemma4:e4b`) or CPU (`gemma3:1b`).
+
+
 
